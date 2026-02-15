@@ -118,6 +118,7 @@ The code enforces:
 After applying all MNRAS‑compatible filters:
 
 Golden survivors: 150 objects across ~8.1k tiles
+[Dataset is available here](https://github.com/jannefi/vasco/blob/main/metadata/survivor_set_150_rows_1502-2026.csv)
 
 These survivors represent objects:
 
