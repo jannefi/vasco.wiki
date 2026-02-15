@@ -102,7 +102,7 @@ We processed:
 * Tiles total: 8 144
 * Tiles with final outputs: 8 102
 * PASS2 detections: 12.54 million
-* Coverage: ~75% of POSS‑I northern sky (Dec ≥ −30°), consistent with MNRAS footprint
+* Coverage target (statistical): ~25% of POSS‑I northern sky (Dec ≥ −30°)
 * All processing strictly POSSI‑E only
 
 The code enforces:
