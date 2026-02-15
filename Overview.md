@@ -3,8 +3,8 @@
 Status: Draft (2026‑02)
 
 Pipeline version: Post‑1.6 with WCS corrections, morphology gates, full MNRAS 2022‑compatible filtering
+
 Scope: Technical description of the workflow, filters, datasets, and preliminary findings
-Tone: Neutral, cautious, and consistent with the project’s Interpretation Policy
 
 # 1. Overview
 This Wiki documents an independent, open‑source re‑implementation of the image‑processing and catalog‑comparison workflow described in:
