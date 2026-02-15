@@ -1,0 +1,219 @@
+# VASCO POSS‑I Replication — Technical Summary 
+
+Status: Draft (2026‑02)
+
+Pipeline version: Post‑1.6 with WCS corrections, morphology gates, full MNRAS 2022‑compatible filtering
+Scope: Technical description of the workflow, filters, datasets, and preliminary findings
+Tone: Neutral, cautious, and consistent with the project’s Interpretation Policy
+
+# 1. Overview
+This Wiki documents an independent, open‑source re‑implementation of the image‑processing and catalog‑comparison workflow described in:
+Solano, Villarroel & Rodrigo (2022), MNRAS 515, 1380–1391
+“Discovering vanishing objects in POSS I red images using the Virtual Observatory”.
+The goal is:
+
+* to faithfully reproduce the published methodology,
+* to document all software and filtering stages openly,
+* to enable reproducibility,
+* to provide transparent stage‑wise counts, and
+* to invite community review and independent verification.
+
+This page is not an evaluation of any external work.
+It simply reports what our pipeline does, what data it produces, and which aspects may require further investigation.
+
+All code and configuration files are open source in the main repository.
+The raw dataset (≈2 TB) cannot currently be published due to size, but the entire workflow is reproducible from public sources (DSS1‑red via STScI, Gaia/PS1 via CDS/VizieR, NEOWISE via IRSA TAP, etc.).
+
+# 2. Methodology Summary
+
+Our pipeline performs the same logical steps described in MNRAS 2022 §2–3, including:
+
+## 2.1 Source extraction
+
+Two‑pass SExtractor:
+
+Pass 1: initial detection
+PSFEx: build per-tile PSF
+Pass 2: PSF‑aware detection
+
+
+Thresholds identical to the paper:
+
+FLAGS == 0
+SNR_WIN > 30
+morphology gates:
+
+SPREAD_MODEL > -0.002
+2 < FWHM_IMAGE < 7
+ELONGATION < 1.3
+symmetry and size constraints
+
+
+## 2.2 Cross‑matching (CDS)
+
+* Gaia EDR3 (I/350/gaiaedr3)
+* Pan-STARRS DR2 (II/389/ps1_dr2)
+* Match radius: ≤5 arcsec
+* Proper-motion backpropagation (Gaia → POSS epoch) for high‑PM veto
+
+## 2.3 Spike / bright‑star removal
+
+* USNO‑B‑based magnitude–distance rule reproduced as described
+* Implemented as a post-detection filter
+* Behaviour aligned with MNRAS §2(iv)
+
+## 2.4 SCOS cross‑scan comparison
+
+* DSS vs. SuperCOSMOS scan comparison
+* Objects present in one scan but not the other are flagged as artefacts. 
+* Follows MNRAS §3(iii) logic
+
+## 2.5 External catalog filters (“VOSA-like” sets)
+
+We implemented the same catalog families listed in MNRAS:
+
+* NEOWISE / CatWISE / unWISE
+* KiDS, SkyMapper (via VOSA)
+* GALEX
+* PTF (IRSA GATOR and TAP)
+* VSX
+* Astrographic Catalogue (when applicable)
+* Skybot asteroid lookup
+* etc.
+
+Each detection carries a structured drop_reason[] ledger documenting all filters passed/failed.
+
+## 2.6 Optional post‑processing stages
+
+These go beyond the MNRAS paper but are explicitly marked:
+
+* Tile‑level WCS correction using Gaia-tied plate models
+* NEOWISE L1b Single Exposure (Post‑1.5) flag propagation
+* Hybrid IR‑aware finalization (Post‑1.6)
+* DuckDB‑based exporting and unioning
+* Plate‑region enrichment and tile→plate mapping
+
+These steps do not modify the upstream MNRAS‑compatible logic.
+
+# 3. Dataset and Coverage - 15-Feb-2026
+
+We processed:
+
+* Tiles total: 8 144
+* Tiles with final outputs: 8 102
+* PASS2 detections: 12.54 million
+* Coverage: ~75% of POSS‑I northern sky (Dec ≥ −30°), consistent with MNRAS footprint
+* All processing strictly POSSI‑E only
+
+The code enforces:
+
+* canonical plate ID via REGION
+* FITS‑header sanity checks
+* clean deduplication within tiles
+* optional global deduplication using 0.5″ tolerance
+
+
+# 4. Preliminary Results 
+
+After applying all MNRAS‑compatible filters:
+
+Golden survivors: 150 objects across ~8.1k tiles
+
+These survivors represent objects:
+
+* present on POSS‑I red DSS1 scans,
+* passing all morphology gates,
+* with no Gaia/PS1 match ≤5″,
+* with no IR match in NEOWISE/CatWISE/unWISE,
+* with no SCOS matches,
+* not identified in PTF/VSX,
+* not associated with known asteroids (Skybot strict+wide),
+* present in both DSS and SCOS scans (unless missing SCOS coverage)
+
+Their coordinates and tile metadata are published directly from the pipeline outputs.
+
+We make no claims about their physical origin. These are simply the objects remaining after all filters.
+
+# 5. Comparison to MNRAS 2022
+
+Our stage‑wise numbers do not reproduce the MNRAS 2022 survivor counts (298 165 initial candidates → 5 399 survivors).
+
+This divergence affects primarily the pre‑catalog filtering stages, not IR filters.
+
+At this point:
+
+The reason for the difference is not fully known.
+Our pipeline implements the published MNRAS filtering logic.
+However, the upstream dataset (their unpublished “A” set) is not defined in detail in the paper.
+The MNRAS tessellation/scan pipeline may differ from our tile‑based approach in ways that meaningfully influence early-stage counts.
+
+**Note on Watters et al. (2026 preprint)**
+A 2026 preprint by Watters et al. analyzes the publicly available S (298 165) and R (5 399) datasets from MNRAS 2022.
+The paper raises several methodological questions about spatial non‑uniformity, plate sampling, and dataset definitions.
+Because this work is not peer‑reviewed, we reference it cautiously:
+
+Some of the observations in Watters et al. (2026, preprint) appear consistent with the differences we see in early-stage counts, but formal conclusions cannot be drawn yet. The comments may be helpful context for future examinations.
+
+We do not endorse or oppose the preprint’s conclusions; we simply note that the issues they raise (coverage gaps, RA/Dec striping, scan‑chain artefacts, missing southern plates, etc.) overlap with areas that could plausibly influence divergences between pipelines.
+We welcome future community validation and expert review.
+
+# 6. Limitations and Open Questions
+
+Per our Interpretation Policy:
+
+* No optical transient claims can be made without microscopic examination of original POSS‑I negatives.
+* No technosignature interpretations are appropriate for copy‑scan detections alone.
+* Plate artefacts remain a possibility for any given detection.
+* Our code may still contain errors, and we invite contributions and reviews.
+* MNRAS upstream dataset definitions remain unclear, so differences cannot yet be fully resolved.
+
+We emphasize that all results are preliminary and subject to change as the pipeline evolves or external catalogs update.
+
+# 7. Reproducibility and How to Run the Pipeline
+
+The entire workflow is open‑source:
+
+* Two‑pass SExtractor/PSFEx configuration files
+* All morphology filters
+* All catalog‑matching scripts (CDS TAP, IRSA TAP, Skybot)
+* All post‑processing (DuckDB, tile mergers, IR annotation)
+* Extensive logging, drop‑reasons, and cross‑scan logic
+* Full WCS correction scripts
+
+Please see the repository README for:
+
+* installation
+* Docker image
+* running SExtractor/PSFEx
+* step‑wise execution (run-random.py)
+* NEOWISE L1b fetchers (Post‑1.5)
+* strict MNRAS‑style post‑1.6 reports
+* tile‑to‑plate mapping scripts
+
+
+# 8. Future Work
+
+Planned improvements include:
+
+* deeper comparison of survivor geometries
+* re‑running with extended PSF models
+* enhanced plate‑edge diagnostics
+* community-invited code review from astronomers familiar with photographic surveys
+* optional publication of a reduced dataset (positions + metadata)
+* support for POSS‑I blue plates for cross‑band confirmation
+* optional SCOS‑only fallback plate geometry analysis
+
+We will continue to update this page as the project develops.
+
+# 9. Contact and Contributions
+
+Contributions are warmly welcome.
+
+* bug reports
+* reproducibility tests
+* code improvements
+* reviews by plate‑photography experts
+* statistical robustness analyses
+* suggestions for public dataset packaging
+
+Feel free to open GitHub issues or submit PRs.
