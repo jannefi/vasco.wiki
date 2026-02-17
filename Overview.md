@@ -7,26 +7,26 @@ Pipeline version: Post‑1.6 with WCS corrections, morphology gates, full MNRAS 
 Scope: Technical description of the workflow, filters, datasets, and preliminary findings
 
 # 1. Overview
-This Wiki documents an independent, open‑source re‑implementation of the image‑processing and catalog‑comparison workflow described in:
+This Wiki documents an independent, open‑source implementation of the image‑processing and catalog‑comparison workflow described in:
 Solano, Villarroel & Rodrigo (2022), MNRAS 515, 1380–1391
 “Discovering vanishing objects in POSS I red images using the Virtual Observatory”.
 The goal is:
 
-* to faithfully reproduce the published **intent**,
+* to reproduce the published **intent**,
 * to document all software and filtering stages openly,
 * to enable reproducibility,
 * to provide transparent stage‑wise counts, and
 * to invite community review and independent verification.
 
-This page is not an evaluation of any external work.
-It simply reports what our pipeline does, what data it produces, and which aspects may require further investigation.
+This page is not an evaluation of any external work. It simply reports what our pipeline does, what data it produces, and which aspects may require further investigation.
 
 All code and configuration files are open source in the main repository.
+
 The raw dataset (≈2 TB) cannot currently be published due to size, but the entire workflow is reproducible from public sources (DSS1‑red via STScI, Gaia/PS1 via CDS/VizieR, NEOWISE via IRSA TAP, etc.).
 
 # 2. Methodology Summary
 
-Our pipeline performs the same logical steps described in MNRAS 2022 §2–3, including:
+Our pipeline performs the logical steps described in MNRAS 2022 §2–3, including:
 
 ## 2.1 Source extraction
 
@@ -56,7 +56,7 @@ symmetry and size constraints
 * Match radius: ≤5 arcsec
 * Proper-motion backpropagation (Gaia → POSS epoch) for high‑PM veto
 
-Note! Check out this [document](Confusion%E2%80%90table-summary) as it may have implications in future versions
+Note! Check out this [document](Confusion%E2%80%90table-summary) as it may result in software changes
 
 ## 2.3 Spike / bright‑star removal
 
@@ -170,7 +170,7 @@ We welcome future community validation and expert review.
 
 Situation as of 17-Feb-2026.
 
-After receiving more details from Dr. Villarroel, this project will no longer do comparisons of MNRAS within‑5 parity CSVs, any parity‑driven dashboards, figures or jobs. There are too many unknowns and Watters et al. pre-print claim confirmations, that it's not meaningful to compare  our work to MNRAS 2022 or later related publications. Our main goal must therefore change. We aim to reproduce the **intent** of MNRAS-2022. We will keep the main pipeline largely intact, but downstream analysis will be replanned, and if needed, re-implemented. We might change/add external optical catalogs and the sequence in which they are called. We also currently consider using WCS-fixed coordinates with all external catalog queries. 
+After receiving more details, this project will no longer perform comparisons of MNRAS 2022 within‑5 parity CSVs, any parity‑driven dashboards, figures or jobs. There are too many unknowns and Watters et al. pre-print claim confirmations, that it's not meaningful to compare  our work to MNRAS 2022 or later related publications. Our main goal must therefore change. We aim to reproduce the **intent** of MNRAS-2022. We will keep the main pipeline largely intact, but downstream analysis will be replanned, and if needed, re-implemented. We might change/add external optical catalogs and the sequence in which they are called. We also currently consider using WCS-fixed coordinates with all external catalog queries. 
 
 # 6. Limitations and Open Questions
 
