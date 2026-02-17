@@ -56,6 +56,8 @@ symmetry and size constraints
 * Match radius: ≤5 arcsec
 * Proper-motion backpropagation (Gaia → POSS epoch) for high‑PM veto
 
+Note! Check out this [document](Confusion%E2%80%90table-summary) as it may have implications in future versions
+
 ## 2.3 Spike / bright‑star removal
 
 * USNO‑B‑based magnitude–distance rule reproduced as described
