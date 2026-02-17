@@ -12,7 +12,7 @@ Solano, Villarroel & Rodrigo (2022), MNRAS 515, 1380–1391
 “Discovering vanishing objects in POSS I red images using the Virtual Observatory”.
 The goal is:
 
-* to faithfully reproduce the published methodology,
+* to faithfully reproduce the published **intent**,
 * to document all software and filtering stages openly,
 * to enable reproducibility,
 * to provide transparent stage‑wise counts, and
@@ -68,13 +68,13 @@ Note! Check out this [document](Confusion%E2%80%90table-summary) as it may have 
 
 * DSS vs. SuperCOSMOS scan comparison
 * Objects present in one scan but not the other are flagged as artefacts. 
-* Follows MNRAS §3(iii) logic
+* Follows MNRAS §3(iii) logic 
 
 ## 2.5 External catalog filters (“VOSA-like” sets)
 
 We implemented the same catalog families listed in MNRAS:
 
-* NEOWISE / CatWISE / unWISE
+* NEOWISE / CatWISE / unWISE - **note** no IR catalogs should be used 
 * KiDS, SkyMapper (via VOSA)
 * GALEX
 * PTF (IRSA GATOR and TAP)
@@ -90,7 +90,7 @@ Each detection carries a structured drop_reason[] ledger documenting all filters
 These go beyond the MNRAS paper but are explicitly marked:
 
 * Tile‑level WCS correction using Gaia-tied plate models
-* NEOWISE L1b Single Exposure (Post‑1.5) flag propagation
+* NEOWISE L1b Single Exposure (Post‑1.5) flag propagation **note** NEOWISE IR catalog should not be used in future
 * Hybrid IR‑aware finalization (Post‑1.6)
 * DuckDB‑based exporting and unioning
 * Plate‑region enrichment and tile→plate mapping
@@ -115,7 +115,7 @@ The code enforces:
 * optional global deduplication using 0.5″ tolerance
 
 
-# 4. Preliminary Results 
+# 4. Preliminary Results and related discussions
 
 After applying all MNRAS‑compatible filters:
 
@@ -139,7 +139,11 @@ Their coordinates and tile metadata are published directly from the pipeline out
 
 We make no claims about their physical origin. These are simply the objects remaining after all filters.
 
-# 5. Comparison to MNRAS 2022
+## Information received and their possible consequences 
+
+We have received information concerning the use of Infrared catalogues. IR catalogues were not used to perform dataset reductions in MNRAS 2022, or in later related papers by Villaroel et al. Therefore this project will no longer use any IR catalogue going forward. 
+
+# 5. Comparison to MNRAS 2022 and future steps
 
 Our stage‑wise numbers do not reproduce the MNRAS 2022 survivor counts (298 165 initial candidates → 5 399 survivors).
 
@@ -162,6 +166,12 @@ Some of the observations in Watters et al. (2026, preprint) appear consistent wi
 We do not endorse or oppose the preprint’s conclusions; we simply note that the issues they raise (coverage gaps, RA/Dec striping, scan‑chain artefacts, missing southern plates, etc.) overlap with areas that could plausibly influence divergences between pipelines.
 We welcome future community validation and expert review.
 
+## Future steps 
+
+Situation as of 17-Feb-2026.
+
+After receiving more details from Dr. Villarroel, this project will no longer do comparisons of MNRAS within‑5 parity CSVs, any parity‑driven dashboards, figures or jobs. There are too many unknowns and Watters et al. pre-print claim confirmations, that it's not meaningful to compare  our work to MNRAS 2022 or later related publications. Our main goal must therefore change. We aim to reproduce the **intent** of MNRAS-2022. We will keep the main pipeline largely intact, but downstream analysis will be replanned, and if needed, re-implemented. We might change/add external optical catalogs and the sequence in which they are called. We also currently consider using WCS-fixed coordinates with all external catalog queries. 
+
 # 6. Limitations and Open Questions
 
 Per our Interpretation Policy:
@@ -181,7 +191,7 @@ The entire workflow is open‑source:
 * Two‑pass SExtractor/PSFEx configuration files
 * All morphology filters
 * All catalog‑matching scripts (CDS TAP, IRSA TAP, Skybot)
-* All post‑processing (DuckDB, tile mergers, IR annotation)
+* All post‑processing (DuckDB, tile mergers)
 * Extensive logging, drop‑reasons, and cross‑scan logic
 * Full WCS correction scripts
 
@@ -191,8 +201,7 @@ Please see the repository README for:
 * Docker image
 * running SExtractor/PSFEx
 * step‑wise execution (run-random.py)
-* NEOWISE L1b fetchers (Post‑1.5)
-* strict MNRAS‑style post‑1.6 reports
+* NEOWISE L1b fetchers (Post‑1.5) - retired from use
 * tile‑to‑plate mapping scripts
 
 
