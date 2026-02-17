@@ -120,6 +120,8 @@ After applying all MNRAS‑compatible filters:
 Golden survivors: 150 objects across ~8.1k tiles
 [Dataset is available here](https://github.com/jannefi/vasco/blob/main/metadata/survivor_set_150_rows_1502-2026.csv)
 
+About this dataset: survivor_set_150_rows_1502-2026.csv is a curated 150-row mini set intended for quick downstream checks and examples. Each row is keyed by row_id and includes tile_id, plate_id, date_obs_iso, and per-row sky coordinates (RA,Dec). As a sanity check, all rows fall within ±1.5° of their tile centers (tripwire check: 150 checked, 0 outliers).
+
 These survivors represent objects:
 
 * present on POSS‑I red DSS1 scans,
