@@ -9,7 +9,7 @@ Conclusion: legacy per‑tile within5″ artifacts are not valid for counterpart
 ## What WCSFIX means
 The current "wcsfix" is a Gaia-tied polynomial correction of catalog RA/Dec or a sky→sky warping calibrated by Gaia. Current reference implementation: fit_plate_solution.py script. Note that when the use of this method will be expanded, this script will likely retire as is, but the design will be re-used.
 
-FITS files returned by STScI provide a WCS close enough to compute sky coords for SExtractor, but we need an astrometric calibration step. This document contains test results and conclusions of this calibration method. 
+FITS files returned by STScI provide a WCS close enough to compute sky coords for SExtractor, but we need an astrometric calibration step for  reliable cross-matching against other catalogs. This document contains test results and conclusions of this calibration method. 
 
 # Dataset / scope of the audit
 
