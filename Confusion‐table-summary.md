@@ -44,3 +44,33 @@ New PS1 hit-rate at 5″ is 94.43% (56,659/60,000) vs old 4.84%, i.e. ~19.5× hi
 
 # Summary
 The historical within‑5″ per‑tile crossmatch artifacts are not valid for counterpart gating once WCS‑fixed astrometry is adopted; using canonical WCS‑fixed coordinates yields order‑of‑magnitude higher match rates even at the same 5″ radius
+
+# False-match tests 19-Feb-2026
+
+I measured across the same 60K row dataset:
+
+- Outer annulus matches (4–5″): 634
+- Observed matches within 1″: 88,572
+- Observed matches within 5″: 111,820
+
+Using the standard “random matches ∝ area” assumption, we get:
+
+Estimated false matches within 1″: 70.4 → false fraction ≈ 0.0795%
+Estimated false matches within 5″: 1761.1 → false fraction ≈ 1.575%
+
+Meaning:
+At 1″, the implied chance‑coincidence contamination is tiny (~0.08% of matches). That’s essentially clean for gating purposes.
+Even at 5″, the contamination estimate is only ~1.6% of matches, which is still quite modest given how dramatic the match-rate increase is in the WCSFIX audits.
+
+## Conclusions
+
+The canonical/WCS-fixed match explosion is not random. Random matches simply can’t explain order-of-magnitude increases when the estimated chance rates are ~0.06% (1″) to ~1.2% (5″). 
+
+* 1″ gating is extremely “pure” (false-match ~6×10⁻⁴ of matches)
+* 5″ gating is still reasonably safe from a false-match perspective (≈1.2% of matches), but it may be wider than necessary once coordinates are canonical
+
+and because
+* false‑match fraction at 2″ ≈ 0.21% (tight annulus 4.5–5.0″) and ≈ 0.27% (annulus 4–5″)
+* ~94.7% of the ≤5″ matches retained at 2″ (and ~98.2% at 3″)
+
+...we will be using 2" going forward (at least for updated Gaia/PS1 aka I_355_gaiadr3/ps1_dr2)
