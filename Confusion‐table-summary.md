@@ -6,6 +6,11 @@ For Gaia: old hit=5.55% vs new hit=76.12%, with 70.99% of detections being new-o
 
 Conclusion: legacy per‑tile within5″ artifacts are not valid for counterpart gating once WCS‑fix is introduced; downstream analyzers relying on these will be discarded/rewritten to use WCS‑fixed coordinates end-to-end.
 
+## What WCSFIX means
+The current "wcsfix" is a Gaia-tied polynomial correction of catalog RA/Dec or a sky→sky warping calibrated by Gaia. Current reference implementation: fit_plate_solution.py script. Note that when the use of this method will be expanded, this script will likely retire as is, but the design will be re-used.
+
+FITS files returned by STScI provide a WCS close enough to compute sky coords for SExtractor, but we need an astrometric calibration step. This document contains test results and conclusions of this calibration method. 
+
 # Dataset / scope of the audit
 
 Smoke audit population: 60,000 detections spanning 83 tiles (3 chunks). 
