@@ -78,4 +78,4 @@ and because
 * false‑match fraction at 2″ ≈ 0.21% (tight annulus 4.5–5.0″) and ≈ 0.27% (annulus 4–5″)
 * ~94.7% of the ≤5″ matches retained at 2″ (and ~98.2% at 3″)
 
-...we will be using 2" going forward (at least for updated Gaia/PS1 aka I_355_gaiadr3/ps1_dr2 with canonical coordinates)
+...we will be using 2-3" going forward (at least for updated Gaia/PS1 aka I_355_gaiadr3/ps1_dr2 with canonical coordinates). 2" is a good candidate, but using 3" is less risky in certain sky areas. 
